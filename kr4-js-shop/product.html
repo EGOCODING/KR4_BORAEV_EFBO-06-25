@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар — TechShop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Tech<span>Shop</span></a>
+
+      <button type="button" class="nav-toggle" aria-label="Открыть меню"
+              aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav class="nav-menu" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="cart.html">Корзина<span class="nav-count cart-count" hidden></span></a></li>
+          <li><a href="order.html">Заказ</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container">
+    <div id="product-detail"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>TechShop</h3>
+        <p>Магазин современной техники с доставкой по всей России.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Магазин</h3>
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="order.html">Оформление заказа</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Студент</h3>
+        <p>Бораев Борис Александрович<br>ЭФБО-06-25</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 TechShop. Контрольная работа №4 по курсу «Фронтенд и бэкенд разработка».</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+</body>
+</html>

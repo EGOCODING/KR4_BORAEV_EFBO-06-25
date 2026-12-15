@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заказа — TechShop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Tech<span>Shop</span></a>
+
+      <button type="button" class="nav-toggle" aria-label="Открыть меню"
+              aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav class="nav-menu" id="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="cart.html">Корзина<span class="nav-count cart-count" hidden></span></a></li>
+          <li><a href="order.html" aria-current="page">Заказ</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container">
+
+    <div class="page-header">
+      <h1>Оформление заказа</h1>
+      <p>Заполните форму — мы свяжемся с вами для подтверждения</p>
+    </div>
+
+    <!-- Сообщение об успешной отправке (появляется после валидации) -->
+    <div class="alert alert-success" id="order-success" hidden tabindex="-1" role="status">
+      <strong>Спасибо!</strong> Заявка отправлена. Мы скоро свяжемся с вами.
+    </div>
+
+    <form id="order-form" class="form-card" novalidate>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="name">Имя <span class="required" style="color:var(--muted)">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Анна Иванова">
+          <span class="error"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Телефон <span class="required" style="color:var(--muted)">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+7 999 123-45-67">
+          <span class="error"></span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="email">E-mail <span class="required" style="color:var(--muted)">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+        <span class="error"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="city">Город</label>
+        <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Москва">
+      </div>
+
+      <div class="form-field">
+        <label for="comment">Комментарий к заказу</label>
+        <textarea id="comment" name="comment" rows="3" placeholder="Дополнительные пожелания"></textarea>
+      </div>
+
+      <div class="form-check">
+        <input type="checkbox" id="agree" name="agree">
+        <label for="agree">Согласен на обработку персональных данных</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+    </form>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>TechShop</h3>
+        <p>Магазин современной техники с доставкой по всей России.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Магазин</h3>
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="order.html">Оформление заказа</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Студент</h3>
+        <p>Бораев Борис Александрович<br>ЭФБО-06-25</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 TechShop. Контрольная работа №4 по курсу «Фронтенд и бэкенд разработка».</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>

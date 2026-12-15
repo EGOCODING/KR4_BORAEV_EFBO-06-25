@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>TEST</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="controls card">
+  <input type="search" id="search-input" class="search-input">
+  <select id="category-filter" class="select-input"><option value="all">Все категории</option></select>
+  <select id="sort-select" class="select-input">
+    <option value="default">Без сортировки</option>
+    <option value="price-asc">Сначала дешёвые</option>
+    <option value="price-desc">Сначала дорогие</option>
+    <option value="title-asc">По названию</option>
+  </select>
+  <label class="form-check"><input type="checkbox" id="in-stock-only"><span>В наличии</span></label>
+  <button type="button" id="reset-filters" class="btn">Сброс</button>
+</div>
+<p id="result-info"></p>
+<div class="product-grid" id="catalog-grid"></div>
+<div id="empty-state" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/catalog.js"></script>
+
+<pre id="OUT"></pre>
+<script>
+(function(){
+  var out = [];
+  function count(){ return document.querySelectorAll('#catalog-grid [data-product-id]').length; }
+  function titles(){ return Array.prototype.map.call(
+    document.querySelectorAll('#catalog-grid .card-title a'), function(a){return a.textContent;}); }
+  function priceList(){ return Array.prototype.map.call(
+    document.querySelectorAll('#catalog-grid .price'), function(p){return p.textContent;}); }
+
+  function fire(el, type){ el.dispatchEvent(new Event(type, {bubbles:true})); }
+
+  out.push('INIT cards=' + count());
+
+  // search "науш"
+  var s = document.getElementById('search-input');
+  s.value = 'науш'; fire(s,'input');
+  out.push('SEARCH науш => cards=' + count() + ' | ' + titles().join(', '));
+
+  // reset
+  document.getElementById('reset-filters').click();
+  out.push('RESET => cards=' + count());
+
+  // filter category Ноутбуки
+  var c = document.getElementById('category-filter');
+  c.value = 'Ноутбуки'; fire(c,'change');
+  out.push('FILTER Ноутбуки => cards=' + count() + ' | ' + titles().join(', '));
+
+  // reset
+  document.getElementById('reset-filters').click();
+
+  // sort price-asc
+  var so = document.getElementById('sort-select');
+  so.value = 'price-asc'; fire(so,'change');
+  out.push('SORT price-asc => ' + priceList().join(' / '));
+
+  // reset, then only in stock
+  document.getElementById('reset-filters').click();
+  var st = document.getElementById('in-stock-only');
+  st.checked = true; fire(st,'change');
+  out.push('STOCK only => cards=' + count());
+
+  // empty search
+  document.getElementById('reset-filters').click();
+  s.value = 'zzzzz'; fire(s,'input');
+  out.push('EMPTY search => cards=' + count() + ' emptyHidden=' + document.getElementById('empty-state').hidden);
+
+  document.getElementById('OUT').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

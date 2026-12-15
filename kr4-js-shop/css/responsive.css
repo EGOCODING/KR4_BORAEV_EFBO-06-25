@@ -1,0 +1,61 @@
+/* ============================================================
+   responsive.css — адаптивная вёрстка (mobile-first).
+   Базовые стили для телефонов лежат в style.css,
+   здесь — правила для планшетов и широких экранов.
+   ============================================================ */
+
+/* ---------- 640px: крупный телефон / маленький планшет ---------- */
+@media (min-width: 640px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 768px: планшет ---------- */
+@media (min-width: 768px) {
+  /* Меню всегда видно, кнопка-бургер скрывается */
+  .nav-toggle { display: none; }
+  .nav-menu { display: block; width: auto; }
+  .nav-menu ul { flex-direction: row; gap: 4px; }
+  .nav-menu a { padding: 8px 14px; }
+
+  /* Страница товара — две колонки */
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding: 40px 0;
+  }
+}
+
+/* ---------- 1024px: десктоп ---------- */
+@media (min-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .features-grid { grid-template-columns: repeat(4, 1fr); }
+  .section { padding: 88px 0; }
+  .hero { padding: 110px 0 100px; }
+  .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; }
+
+  /* Панель управления каталогом в одну строку */
+  .controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: center;
+  }
+}
+
+/* ---------- 1280px: широкий экран ---------- */
+@media (min-width: 1280px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .hero h1 { font-size: 2.8rem; }
+}
+
+/* ---------- Уважение к настройке «уменьшить анимацию» ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

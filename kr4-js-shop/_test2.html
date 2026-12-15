@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>TEST2</title></head>
+<body>
+<form id="order-form" novalidate>
+  <div class="form-field"><label>Имя</label><input type="text" name="name"><span class="error"></span></div>
+  <div class="form-field"><label>Телефон</label><input type="tel" name="phone"><span class="error"></span></div>
+  <div class="form-field"><label>Email</label><input type="email" name="email"><span class="error"></span></div>
+  <div class="form-check"><input type="checkbox" name="agree"><label>Согласен</label></div>
+  <button type="submit">Отправить</button>
+</form>
+<div id="order-success" hidden></div>
+
+<!-- cart page stubs -->
+<div id="cart-content" hidden>
+  <table><tbody id="cart-body"></tbody></table>
+  <span id="cart-count">0</span>
+  <span id="cart-total">0</span>
+</div>
+<div id="cart-empty"></div>
+<div id="cart-message" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/validation.js"></script>
+<pre id="OUT"></pre>
+<script>
+(function(){
+  var out=[];
+  var form=document.getElementById('order-form');
+  function err(name){ var f=form.querySelector('[name="'+name+'"]'); return f.closest('.form-field').querySelector('.error').textContent; }
+
+  // submit empty
+  form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  out.push('EMPTY submit: name="'+err('name')+'" phone="'+err('phone')+'" email="'+err('email')+'" successHidden='+document.getElementById('order-success').hidden);
+
+  // fill invalid
+  form.querySelector('[name=name]').value='A';
+  form.querySelector('[name=phone]').value='123';
+  form.querySelector('[name=email]').value='bad';
+  form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  out.push('INVALID submit: name="'+err('name')+'" phone="'+err('phone')+'" email="'+err('email')+'"');
+
+  // fill valid
+  form.querySelector('[name=name]').value='Анна Иванова';
+  form.querySelector('[name=phone]').value='+7 999 123-45-67';
+  form.querySelector('[name=email]').value='anna@mail.ru';
+  form.querySelector('[name=agree]').checked=true;
+  form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  out.push('VALID submit: successHidden='+document.getElementById('order-success').hidden);
+
+  // ---- cart ----
+  window.kr4AddToCart(1); window.kr4AddToCart(1); window.kr4AddToCart(3);
+  var d=window.kr4GetCartDetails();
+  out.push('CART: count='+d.count+' total='+d.total+' items='+d.items.length);
+  // expected: id1 x2 =34990*2=69980 + id3 109990 => 179970 ; count 3
+
+  document.getElementById('OUT').textContent=out.join('\n');
+})();
+</script>
+</body>
+</html>
