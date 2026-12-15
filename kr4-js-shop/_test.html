@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -8,15 +8,15 @@
 <body>
 <div class="controls card">
   <input type="search" id="search-input" class="search-input">
-  <select id="category-filter" class="select-input"><option value="all">Все категории</option></select>
+  <select id="category-filter" class="select-input"><option value="all">Р’СЃРµ РєР°С‚РµРіРѕСЂРёРё</option></select>
   <select id="sort-select" class="select-input">
-    <option value="default">Без сортировки</option>
-    <option value="price-asc">Сначала дешёвые</option>
-    <option value="price-desc">Сначала дорогие</option>
-    <option value="title-asc">По названию</option>
+    <option value="default">Р‘РµР· СЃРѕСЂС‚РёСЂРѕРІРєРё</option>
+    <option value="price-asc">РЎРЅР°С‡Р°Р»Р° РґРµС€С‘РІС‹Рµ</option>
+    <option value="price-desc">РЎРЅР°С‡Р°Р»Р° РґРѕСЂРѕРіРёРµ</option>
+    <option value="title-asc">РџРѕ РЅР°Р·РІР°РЅРёСЋ</option>
   </select>
-  <label class="form-check"><input type="checkbox" id="in-stock-only"><span>В наличии</span></label>
-  <button type="button" id="reset-filters" class="btn">Сброс</button>
+  <label class="form-check"><input type="checkbox" id="in-stock-only"><span>Р’ РЅР°Р»РёС‡РёРё</span></label>
+  <button type="button" id="reset-filters" class="btn">РЎР±СЂРѕСЃ</button>
 </div>
 <p id="result-info"></p>
 <div class="product-grid" id="catalog-grid"></div>
@@ -40,19 +40,19 @@
 
   out.push('INIT cards=' + count());
 
-  // search "науш"
+  // search "РЅР°СѓС€"
   var s = document.getElementById('search-input');
-  s.value = 'науш'; fire(s,'input');
-  out.push('SEARCH науш => cards=' + count() + ' | ' + titles().join(', '));
+  s.value = 'РЅР°СѓС€'; fire(s,'input');
+  out.push('SEARCH РЅР°СѓС€ => cards=' + count() + ' | ' + titles().join(', '));
 
   // reset
   document.getElementById('reset-filters').click();
   out.push('RESET => cards=' + count());
 
-  // filter category Ноутбуки
+  // filter category РќРѕСѓС‚Р±СѓРєРё
   var c = document.getElementById('category-filter');
-  c.value = 'Ноутбуки'; fire(c,'change');
-  out.push('FILTER Ноутбуки => cards=' + count() + ' | ' + titles().join(', '));
+  c.value = 'РќРѕСѓС‚Р±СѓРєРё'; fire(c,'change');
+  out.push('FILTER РќРѕСѓС‚Р±СѓРєРё => cards=' + count() + ' | ' + titles().join(', '));
 
   // reset
   document.getElementById('reset-filters').click();
@@ -78,3 +78,4 @@
 </script>
 </body>
 </html>
+

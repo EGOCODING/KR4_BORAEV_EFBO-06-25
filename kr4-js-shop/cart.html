@@ -3,21 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Корзина — TechShop</title>
+  <title>Корзина — EcoShop</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-
   <a href="#main" class="skip-link">Перейти к содержимому</a>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo">Tech<span>Shop</span></a>
-
-      <button type="button" class="nav-toggle" aria-label="Открыть меню"
-              aria-expanded="false" aria-controls="main-nav">☰</button>
-
+      <a href="index.html" class="logo">Eco<span>Shop</span></a>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">☰</button>
       <nav class="nav-menu" id="main-nav" aria-label="Основная навигация">
         <ul>
           <li><a href="index.html">Главная</a></li>
@@ -29,18 +24,12 @@
       </nav>
     </div>
   </header>
-
   <main id="main" tabindex="-1" class="container">
-
     <div class="page-header">
       <h1>Корзина</h1>
-      <p>Товары, которые вы добавили к заказу</p>
+      <p>Выбранные товары</p>
     </div>
-
-    <!-- Сообщение «добавлено» -->
     <div class="alert alert-success" id="cart-message" hidden role="status"></div>
-
-    <!-- Блок с таблицей корзины -->
     <div id="cart-content" hidden>
       <div class="table-wrapper">
         <table class="product-table">
@@ -56,55 +45,48 @@
           <tbody id="cart-body"></tbody>
         </table>
       </div>
-
       <div class="card mt-2" style="padding:20px;">
-        <div class="summary-row" style="display:flex;justify-content:space-between;padding:8px 0;">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;">
           <span>Товаров в корзине:</span>
           <span><b id="cart-count">0</b></span>
         </div>
-        <div class="summary-row" style="display:flex;justify-content:space-between;padding:8px 0;font-size:18px;font-weight:700;">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:18px;font-weight:700;">
           <span>Итого:</span>
           <span id="cart-total">0 ₽</span>
         </div>
-        <div class="card-actions mt-2" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;margin-top:16px;">
           <button type="button" class="btn btn-primary" id="checkout">Оформить заказ</button>
-          <button type="button" class="btn btn-ghost" id="clear-cart">Очистить корзину</button>
+          <button type="button" class="btn btn-light" id="clear-cart">Очистить</button>
         </div>
       </div>
     </div>
-
-    <!-- Пустая корзина -->
     <div class="center-block card" id="cart-empty">
       <span class="emoji">🛒</span>
       <h2>Корзина пуста</h2>
-      <p>Добавьте товары из каталога, чтобы оформить заказ.</p>
+      <p>Добавьте товары из каталога.</p>
       <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
     </div>
-
   </main>
-
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <h3>TechShop</h3>
-        <p>Магазин современной техники с доставкой по всей России.</p>
+        <h3>EcoShop</h3>
+        <p>Магазин техники с доставкой.</p>
       </div>
       <div class="footer-col">
-        <h3>Магазин</h3>
+        <h3>Навигация</h3>
         <ul>
           <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="order.html">Оформление заказа</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="order.html">Заказ</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Студент</h3>
-        <p>Бораев Борис Александрович<br>ЭФБО-06-25</p>
+        <h3>Разработчик</h3>
+        <p>Студент<br>ЭФБО-06-25</p>
       </div>
     </div>
-    <p class="footer-bottom">© 2026 TechShop. Контрольная работа №4 по курсу «Фронтенд и бэкенд разработка».</p>
+    <p class="footer-bottom">&copy; 2026 EcoShop.</p>
   </footer>
-
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/cart.js"></script>

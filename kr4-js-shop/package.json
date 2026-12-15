@@ -1,0 +1,11 @@
+{
+  "name": "kr4-js-shop",
+  "version": "1.0.0",
+  "description": "Интерактивный магазин КР4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Boris Boraev",
+  "license": "ISC"
+}

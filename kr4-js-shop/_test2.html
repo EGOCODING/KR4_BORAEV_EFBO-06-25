@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head><meta charset="UTF-8"><title>TEST2</title></head>
 <body>
 <form id="order-form" novalidate>
-  <div class="form-field"><label>Имя</label><input type="text" name="name"><span class="error"></span></div>
-  <div class="form-field"><label>Телефон</label><input type="tel" name="phone"><span class="error"></span></div>
+  <div class="form-field"><label>РРјСЏ</label><input type="text" name="name"><span class="error"></span></div>
+  <div class="form-field"><label>РўРµР»РµС„РѕРЅ</label><input type="tel" name="phone"><span class="error"></span></div>
   <div class="form-field"><label>Email</label><input type="email" name="email"><span class="error"></span></div>
-  <div class="form-check"><input type="checkbox" name="agree"><label>Согласен</label></div>
-  <button type="submit">Отправить</button>
+  <div class="form-check"><input type="checkbox" name="agree"><label>РЎРѕРіР»Р°СЃРµРЅ</label></div>
+  <button type="submit">РћС‚РїСЂР°РІРёС‚СЊ</button>
 </form>
 <div id="order-success" hidden></div>
 
@@ -43,7 +43,7 @@
   out.push('INVALID submit: name="'+err('name')+'" phone="'+err('phone')+'" email="'+err('email')+'"');
 
   // fill valid
-  form.querySelector('[name=name]').value='Анна Иванова';
+  form.querySelector('[name=name]').value='РђРЅРЅР° РРІР°РЅРѕРІР°';
   form.querySelector('[name=phone]').value='+7 999 123-45-67';
   form.querySelector('[name=email]').value='anna@mail.ru';
   form.querySelector('[name=agree]').checked=true;
@@ -61,3 +61,4 @@
 </script>
 </body>
 </html>
+
